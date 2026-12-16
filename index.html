@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TALENTC Tube Zimbabwe</title>
+<meta name="theme-color" content="#000000">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.top{position:fixed;top:0;left:0;right:0;z-index:20;padding:14px;text-align:center;background:linear-gradient(#000c,transparent)}
+.logo{font-size:28px;font-weight:900}.logo span{color:#25d366}.tabs button{background:none;border:0;color:#ddd;font-weight:700;margin:6px}
+.tabs .on{color:#fff;border-bottom:3px solid #25d366}#statusEl{color:#25d366;font-size:13px;min-height:18px}
+.page{display:none;min-height:100vh}.page.active{display:block}
+#feedEl{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory}
+.post{position:relative;height:100vh;scroll-snap-align:start;overflow:hidden;background:#111}
+.bg,.bgvideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(transparent 45%,#000d)}
+.badge{display:inline-block;background:#25d366;color:#000;font-weight:900;padding:5px 9px;border-radius:20px;font-size:12px;margin-right:5px}
+.info{position:absolute;left:14px;right:86px;bottom:92px;z-index:5}.info h3{margin:8px 0;font-size:21px}
+.user{font-weight:900}.meta{color:#ccc;line-height:1.45}.playbig{position:absolute;z-index:6;left:50%;top:45%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;border:0;background:#0009;color:#fff;font-size:30px}
+.rail{position:absolute;right:10px;bottom:92px;z-index:6;display:grid;gap:14px;text-align:center}
+.rail button{width:52px;height:52px;border-radius:50%;border:0;background:#222c;color:#fff;font-size:22px}
+.rail small{display:block;font-size:11px}.avatar{width:52px;height:52px;border-radius:50%;background:#25d366;color:#000;display:grid;place-items:center;font-weight:900;font-size:22px}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;justify-content:space-around;background:#000;border-top:1px solid #333;padding:9px 2px}
+.bottom button{background:none;border:0;color:#fff;font-size:12px}.bottom b{display:block;font-size:22px}
+.createbtn{background:#25d366!important;color:#000!important;border-radius:12px;padding:4px 18px;font-weight:900}
+.content{padding:86px 14px 96px;max-width:760px;margin:auto}.card{background:#161616;border:1px solid #2b2b2b;border-radius:18px;padding:16px;margin:12px 0}
+.form{display:grid;gap:10px}input,textarea,select{width:100%;padding:13px;border-radius:12px;border:1px solid #444;background:#0b0b0b;color:#fff}
+.btn,.bigbtn{border:0;border-radius:12px;padding:12px 16px;background:#25d366;color:#000;font-weight:900}.bigbtn{width:100%}
+.ghost{background:#2a2a2a;color:#fff}.row{display:flex;gap:8px}.row>*{flex:1}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0}.chip{white-space:nowrap;background:#222;padding:10px 14px;border-radius:22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.grid img,.grid video{width:100%;height:150px;object-fit:cover;background:#222}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:8px}.stats div{background:#161616;padding:14px;border-radius:14px}
+.commentrow{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #222}.smallavatar{width:40px;height:40px;border-radius:50%;background:#25d366;color:#000;display:grid;place-items:center;font-weight:900}
+.pagehead{display:flex;align-items:center;gap:12px}.back{background:#222;color:#fff;border:0;border-radius:50%;width:42px;height:42px}
+video.player,img.player{width:100%;max-height:65vh;border-radius:18px;background:#000}
+</style></head><body>
+<header class="top"><div class="logo">TALENTC <span>Tube</span></div>
+<div class="tabs"><button onclick="loadFollowing(this)">Following</button><button class="on" onclick="loadHome(this)">For You</button><button onclick="openNews()">News</button><button onclick="openBusiness()">Business</button></div>
+<div id="statusEl"></div></header>
+
+<section id="homePage" class="page active"><div id="feedEl"></div></section>
+
+<section id="searchPage" class="page"><div class="content">
+<h2>Search Zimbabwe</h2>
+<form class="row" onsubmit="event.preventDefault();doSearch()"><input id="searchEl" placeholder="Music, comedy, Warren Park, barber"><button class="btn">Search</button></form>
+<div class="chips">
+<div class="chip" onclick="openBusiness()">Business Ads</div><div class="chip" onclick="openNews()">News</div>
+<div class="chip" onclick="openPictures()">Pictures</div><div class="chip" onclick="openBattles()">Suburb Battles</div>
+<div class="chip" onclick="openSounds()">Sounds</div><div class="chip" onclick="openLive()">Live Zimbabwe</div>
+<div class="chip" onclick="openFeatures()">1 Million Features</div><div class="chip" onclick="openCreators()">Creators</div>
+<div class="chip" onclick="openGigs()">Gigs</div><div class="chip" onclick="openPolls()">Polls</div>
+<div class="chip" onclick="openSupport()">Support AI</div><div class="chip" onclick="openDeveloper()">Developer</div></div>
+<div id="searchResults"></div></div></section>
+
+<section id="uploadPage" class="page"><div class="content"><h2>Create</h2>
+<div class="card"><h3>Post video, picture, news or business</h3>
+<form class="form" onsubmit="uploadMedia(event)">
+<select id="mediaTypeEl"><option value="reel">Reel Video</option><option value="picture">Picture Post</option><option value="news">News Post</option><option value="business">Business Post</option></select>
+<input id="upTitleEl" placeholder="Title / headline #HarareTalent" required>
+<textarea id="mediaBodyEl" placeholder="Details, news story, advert description"></textarea>
+<input id="mediaPlaceEl" placeholder="Place: Warren Park, Mbare, Harare">
+<select id="mediaCatEl"><option>General</option><option>News</option><option>Business</option><option>Music</option><option>Football</option><option>Comedy</option><option>Shop</option><option>Service</option><option>Food</option><option>Beauty</option><option>Tech</option></select>
+<input id="mediaPriceEl" placeholder="Price if business">
+<input id="mediaWhatsEl" placeholder="WhatsApp if business/news">
+<input id="upFileEl" type="file" accept="video/mp4,video/webm,video/quicktime,image/*" required>
+<button class="bigbtn">Post Now Live</button></form></div>
+<div class="card"><h3>Business advertisement</h3>
+<form class="form" onsubmit="createBusinessAd(event)">
+<input id="adBusinessEl" placeholder="Business name" required><input id="adTitleEl" placeholder="Advert title" required>
+<textarea id="adDescEl" placeholder="What are you selling?"></textarea>
+<select id="adCatEl"><option>Shop</option><option>Service</option><option>Food</option><option>Beauty</option><option>Tech</option><option>Transport</option><option>Church</option><option>School</option></select>
+<input id="adPriceEl" placeholder="Price"><input id="adWhatsEl" placeholder="WhatsApp number" required>
+<input id="adLocationEl" placeholder="Location"><input id="adFileEl" type="file" accept="video/*,image/*">
+<button class="bigbtn">Publish Advert</button></form></div>
+<div class="card"><h3>Story</h3><form class="form" onsubmit="postStory(event)"><input id="storyEl" placeholder="Story text"><button class="bigbtn">Post Story</button></form></div>
+</div></section>
+
+<section id="profilePage" class="page"><div class="content"><div id="profileEl"></div></div></section>
+<section id="genericPage" class="page"><div class="content">
+<div class="pagehead"><button class="back" onclick="showPage('searchPage')">←</button><h2 id="genericTitle"></h2></div>
+<div id="genericEl"></div></div></section>
+
+<section id="commentsPage" class="page"><div class="content">
+<div class="pagehead"><button class="back" onclick="showPage('homePage')">←</button><h2>Comments</h2></div>
+<div id="playerEl"></div><div id="commentsEl"></div>
+<form class="row" style="position:sticky;bottom:82px;background:#000;padding:10px 0" onsubmit="sendComment(event)">
+<input id="commentEl" placeholder="Write comment..." autocomplete="off"><button class="btn">Send</button></form>
+</div></section>
+
+<nav class="bottom">
+<button onclick="showPage('homePage');loadHome()"><b>⌂</b>Home</button>
+<button onclick="showPage('searchPage')"><b>⌕</b>Search</button>
+<button class="createbtn" onclick="openUpload()"><b>+</b>Create</button>
+<button onclick="openAlerts()"><b>♡</b>Alerts</button>
+<button onclick="openProfile()"><b>●</b>Profile</button></nav>
+
+<script>
+const API_BASE="https://talentc-tube-zw.onrender.com";
+const $=id=>document.getElementById(id);
+let lastResults=[],current=null,lastFeedTime=Math.floor(Date.now()/1000);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Number(n||0)>=1000000?(n/1000000).toFixed(1)+"M":Number(n||0)>=1000?(n/1000).toFixed(1)+"K":Number(n||0);
+function authHeaders(){const t=localStorage.getItem("token");return t?{Authorization:"Bearer "+t}:{}}
+async function api(path,opt={}){opt.headers={...(opt.headers||{}),...authHeaders()};const r=await fetch(API_BASE+path,opt);return r.json()}
+async function apiJson(path,body){return api(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id).classList.add("active");window.scrollTo(0,0)}
+function requireLogin(){if(localStorage.getItem("token"))return true;openProfile();alert("Login first");return false}
+function mediaUrl(v){return v.url&&v.url.startsWith("http")?v.url:API_BASE+(v.url||"")}
+function videoKey(v=current){return v?(v.platform+":"+v.id):""}
+function postCard(v,i){
+ const user=(v.channel||"talentc").replace(/\s+/g,"").toLowerCase();
+ const badge=v.post_type==="news"?"LIVE NEWS":v.post_type==="business"?"BUSINESS":v.post_type==="picture"?"PICTURE":"REEL";
+ return `<article class="post">
+ ${v.media_type==="video"?`<video class="bgvideo" src="${esc(mediaUrl(v))}" muted loop playsinline preload="metadata" onclick="this.paused?this.play():this.pause()"></video>`:""}
+ ${v.media_type==="image"?`<img class="bg" src="${esc(mediaUrl(v))}">`:""}
+ ${v.media_type==="remote"&&v.thumbnail?`<img class="bg" src="${esc(v.thumbnail)}">`:""}
+ <div class="shade"></div>
+ <div style="position:absolute;z-index:6;top:128px;left:14px"><span class="badge">${badge}</span>${v.place?`<span class="badge">${esc(v.place)}</span>`:""}</div>
+ <button class="playbig" onclick="watchVideo(${i})">▶</button>
+ <div class="info"><div class="user" onclick="openCreator('${esc(user)}')">@${esc(user)}</div>
+ <h3>${esc(v.title)}</h3>${v.body?`<div class="meta">${esc(v.body)}</div>`:""}
+ ${v.price?`<div><b>${esc(v.price)}</b> ${esc(v.category||"")}</div>`:""}
+ <div class="meta">♪ ${esc(v.channel||"original")} • ${fmt(v.views)} views</div>
+ ${v.whatsapp?`<button class="btn" style="margin-top:10px" onclick="open('https://wa.me/${esc(v.whatsapp.replace(/[^0-9]/g,""))}?text=${encodeURIComponent("Hi, I saw your post on TALENTC Tube: "+v.title)}')">WhatsApp</button>`:""}</div>
+ <div class="rail"><div class="avatar" onclick="openCreator('${esc(user)}')">${esc((v.channel||"T")[0].toUpperCase())}</div>
+ <div><button onclick="quickLike(${i})">♥</button><small>Like</small></div>
+ <div><button onclick="current=lastResults[${i}];openComments()">💬</button><small>Comment</small></div>
+ <div><button onclick="current=lastResults[${i}];sendGift()">🎁</button><small>Gift</small></div>
+ <div><button onclick="quickShare(${i})">↗</button><small>Share</small></div></div></article>`}
+function renderFeed(list){lastResults=list;$("feedEl").innerHTML=list.length?list.map(postCard).join(""):`<div style="padding:160px 20px;text-align:center"><h2>No posts yet</h2><p>Be first Zimbabwe creator.</p><button class="btn" onclick="openUpload()">Post Now</button></div>`}
+async function loadHome(btn){showPage("homePage");$("statusEl").textContent="Loading...";
+ try{const d=await api("/api/search?q="+encodeURIComponent("Zimbabwe trending music"));renderFeed(d.results);lastFeedTime=d.time;$("statusEl").textContent=""}
+ catch(e){$("statusEl").textContent="Connection slow. Tap For You to retry."}}
+async function loadFollowing(){if(!requireLogin())return;const d=await api("/api/feed/following");showPage("homePage");renderFeed(d.results||[])}
+async function doSearch(){const q=$("searchEl").value.trim()||"Zimbabwe";const d=await api("/api/search?q="+encodeURIComponent(q));lastResults=d.results;
+ $("searchResults").innerHTML=d.results.map((v,i)=>`<div class="card" onclick="watchVideo(${i})"><b>${esc(v.title)}</b><p class="meta">@${esc(v.channel||"")} • ${fmt(v.views)} views • ${esc(v.post_type||v.platform)}</p></div>`).join("")||"No results"}
+async function watchVideo(i){current=lastResults[i];apiJson("/api/view",{video_key:videoKey()});
+ apiJson("/api/history",{video_key:videoKey(),title:current.title,url:current.url,platform:current.platform});
+ openComments();
+ if(current.media_type==="image")$("playerEl").innerHTML=`<img class="player" src="${esc(mediaUrl(current))}">`;
+ else if(current.platform==="talentc")$("playerEl").innerHTML=`<video class="player" controls autoplay src="${esc(mediaUrl(current))}"></video>`;
+ else{const d=await api("/api/link?url="+encodeURIComponent(current.url));
+  $("playerEl").innerHTML=d.embed?`<iframe class="player" height="420" src="${esc(d.embed)}" allowfullscreen></iframe>`:(d.embed_html||`<a class="btn" href="${esc(current.url)}">Open Video</a>`)}
+ $("playerEl").innerHTML+=`<div class="card"><b>${esc(current.title)}</b><p class="meta">@${esc(current.channel||"")}</p>
+ <div class="row"><button class="btn" onclick="quickLikeCurrent()">♥ Like</button><button class="btn" onclick="shareWA()">Share Link</button><button class="btn ghost" onclick="copyLink()">Copy Link</button></div></div>`}
+async function quickLike(i){current=lastResults[i];quickLikeCurrent()}
+async function quickLikeCurrent(){if(!requireLogin())return;const d=await apiJson("/api/like",{video_key:videoKey()});alert(d.liked?"Liked ♥ "+d.count:"Unliked "+d.count)}
+async function sendGift(){if(!requireLogin())return;const d=await apiJson("/api/gift",{creator:current.channel,points:10});alert(d.success?"Gift sent 🎁":d.error)}
+async function followUser(name){if(!requireLogin())return;const d=await apiJson("/api/follow",{creator:name});alert(d.success?(d.following?"Following @"+name:"Unfollowed"):d.error)}
+function shareLink(){return current&&current.platform==="talentc"?location.origin+"/v/"+current.id:(current?.url||location.href)}
+async function recordShare(){const d=await apiJson("/api/share",{video_key:videoKey()});return d.share_path?location.origin+d.share_path:shareLink()}
+async function quickShare(i){current=lastResults[i];shareWA()}
+async function shareWA(){const link=await recordShare();const text=(current?.title||"TALENTC Tube")+"\nWatch on TALENTC Tube: "+link;
+ if(navigator.share){try{await navigator.share({title:"TALENTC Tube",text,url:link});return}catch(e){}}
+ open("https://wa.me/?text="+encodeURIComponent(text))}
+async function copyLink(){const link=await recordShare();await navigator.clipboard.writeText(link);alert("Video link copied: "+link)}
+function commentHtml(c){const me=localStorage.getItem("username");
+ return `<div class="commentrow"><div class="smallavatar">${esc((c.username||"T")[0].toUpperCase())}</div>
+ <div style="flex:1"><b>@${esc(c.username)}</b><div>${esc(c.text)}</div><small class="meta">${new Date(c.created*1000).toLocaleString()}</small></div>
+ ${c.username===me?`<button class="btn ghost" onclick="deleteComment(${c.id})">Delete</button>`:""}</div>`}
+async function openComments(){showPage("commentsPage");loadComments()}
+async function loadComments(){if(!current)return;try{const d=await api("/api/comments?video_key="+encodeURIComponent(videoKey())+"&t="+Date.now());
+ $("commentsEl").innerHTML=d.comments.length?d.comments.map(commentHtml).join(""):"No comments yet, be first"}catch(e){}}
+async function sendComment(e){e.preventDefault();if(!requireLogin())return;const text=$("commentEl").value.trim();if(!text)return;
+ const optimistic={id:Date.now(),username:localStorage.getItem("username"),text,created:Math.floor(Date.now()/1000)};
+ if($("commentsEl").textContent.includes("No comments"))$("commentsEl").innerHTML="";
+ $("commentsEl").innerHTML+=commentHtml(optimistic);$("commentEl").value="";localStorage.removeItem("autosave_comment_draft");
+ const d=await apiJson("/api/comments",{video_key:videoKey(),text});if(!d.success)alert(d.error);loadComments()}
+async function deleteComment(id){await api("/api/comments/"+id,{method:"DELETE"});loadComments()}
+setInterval(()=>{if(!document.hidden&&$("commentsPage").classList.contains("active"))loadComments()},3000);
+setInterval(async()=>{if(document.hidden||!$("homePage").classList.contains("active"))return;
+ try{const d=await api("/api/media-feed?since="+lastFeedTime);
+ const fresh=d.results.filter(v=>!lastResults.some(x=>x.platform===v.platform&&x.id===v.id));
+ if(fresh.length){renderFeed([...fresh,...lastResults]);$("statusEl").textContent=fresh.length+" new post";setTimeout(()=>$("statusEl").textContent="",2500)}
+ lastFeedTime=d.time}catch(e){}},5000);
+function openUpload(){if(!requireLogin())return;showPage("uploadPage");loadAutoSave("upload_caption","upTitleEl")}
+async function uploadMedia(e){e.preventDefault();const fd=new FormData();
+ fd.append("type",$("mediaTypeEl").value);fd.append("title",$("upTitleEl").value);fd.append("body",$("mediaBodyEl").value);
+ fd.append("place",$("mediaPlaceEl").value);fd.append("category",$("mediaCatEl").value);fd.append("price",$("mediaPriceEl").value);
+ fd.append("whatsapp",$("mediaWhatsEl").value);fd.append("file",$("upFileEl").files[0]);
+ $("statusEl").textContent="Posting...";const d=await api("/api/media-post",{method:"POST",body:fd});
+ if(!d.success)return alert(d.error);localStorage.removeItem("autosave_upload_caption");
+ alert("Posted live. Share link: "+location.origin+d.share_path);loadHome()}
+async function createBusinessAd(e){e.preventDefault();const fd=new FormData();
+ fd.append("business_name",$("adBusinessEl").value);fd.append("title",$("adTitleEl").value);fd.append("description",$("adDescEl").value);
+ fd.append("category",$("adCatEl").value);fd.append("price",$("adPriceEl").value);fd.append("whatsapp",$("adWhatsEl").value);
+ fd.append("location",$("adLocationEl").value);if($("adFileEl").files[0])fd.append("file",$("adFileEl").files[0]);
+ const d=await api("/api/business-ad",{method:"POST",body:fd});if(!d.success)return alert(d.error);alert("Advert published");openBusiness()}
+async function postStory(e){e.preventDefault();const d=await apiJson("/api/story",{text:$("storyEl").value});alert(d.success?"Story posted":d.error)}
+function generic(title,html){$("genericTitle").textContent=title;$("genericEl").innerHTML=html;showPage("genericPage")}
+async function openBusiness(q=""){const d=await api("/api/business-ads?q="+encodeURIComponent(q));
+ generic("Business Ads",`<form class="row" onsubmit="event.preventDefault();openBusiness(document.getElementById('bq').value)"><input id="bq" placeholder="Shop, service, place" value="${esc(q)}"><button class="btn">Search</button></form>
+ <button class="bigbtn" style="margin:12px 0" onclick="openUpload()">Post Business Advert</button>`+
+ (d.ads.length?d.ads.map(a=>`<div class="card"><span class="badge">${esc(a.category)} • ${esc(a.location||"Zimbabwe")}</span>
+ <h3>${esc(a.business_name)}</h3><b>${esc(a.title)}</b><p class="meta">${esc(a.description||"")}<br>Price: <b>${esc(a.price||"Ask")}</b> • @${esc(a.username)}</p>
+ ${a.media_type==="image"?`<img class="player" src="${API_BASE}/uploads/${esc(a.filename)}">`:""}
+ ${a.media_type==="video"?`<video class="player" controls src="${API_BASE}/uploads/${esc(a.filename)}"></video>`:""}
+ <button class="bigbtn" onclick="api('/api/business-ads/${a.id}/click',{method:'POST'});open('https://wa.me/${esc(a.whatsapp.replace(/[^0-9]/g,""))}?text=${encodeURIComponent("Hi, I saw your advert on TALENTC Tube: "+a.title)}')">WhatsApp Business</button></div>`).join(""):"No adverts yet"))}
+async function openNews(){const d=await api("/api/media-feed?type=news");showPage("homePage");renderFeed(d.results)}
+async function openPictures(){const d=await api("/api/media-feed?type=picture");showPage("homePage");renderFeed(d.results)}
+async function openBattles(){const d=await api("/api/battles");generic("Suburb Battles",d.battles.map(b=>`<div class="card row"><b>${esc(b.place)}<br>${b.votes} votes</b><button class="btn" onclick="voteBattle('${esc(b.place)}')">Vote</button></div>`).join(""))}
+async function voteBattle(place){if(!requireLogin())return;await apiJson("/api/battles/vote",{place});openBattles()}
+async function openSounds(){const d=await api("/api/sounds");generic("Sound Library",d.sounds.map(s=>`<div class="card"><b>${esc(s.title)}</b><p class="meta">${esc(s.category)} • ${s.uses} uses • @${esc(s.username)}</p><button class="btn" onclick="useSound(${s.id},'${esc(s.title)}')">Use This Sound</button></div>`).join(""))}
+async function useSound(id,title){await api("/api/sounds/use/"+id,{method:"POST"});openUpload();$("upTitleEl").value="Using sound: "+title+" #HarareTalent"}
+async function openCreators(){const d=await api("/api/leaderboard");generic("Creators",d.creators.map(c=>`<div class="card row"><b onclick="openCreator('${esc(c.username)}')">@${esc(c.username)}<br><small>${c.followers} followers • ${c.videos} videos • ${c.likes} likes</small></b><button class="btn" onclick="followUser('${esc(c.username)}')">Follow</button></div>`).join(""))}
+async function openGigs(){const d=await api("/api/gigs");generic("Gigs",`<button class="bigbtn" onclick="createGig()">Post Gig</button>`+d.gigs.map(g=>`<div class="card"><b>${esc(g.title)}</b><p class="meta">${esc(g.price)} • ${esc(g.category)} • @${esc(g.username)}</p><button class="btn" onclick="open('https://wa.me/${esc((g.whatsapp||"").replace(/[^0-9]/g,""))}')">WhatsApp</button></div>`).join(""))}
+async function createGig(){if(!requireLogin())return;const title=prompt("Gig title"),price=prompt("Price"),whatsapp=prompt("WhatsApp");await apiJson("/api/gig",{title,price,whatsapp,category:"Service"});openGigs()}
+async function openPolls(){const d=await api("/api/polls");generic("Polls",`<button class="bigbtn" onclick="createPoll()">Create Poll</button>`+d.polls.map(p=>`<div class="card"><b>${esc(p.question)}</b><div class="row"><button class="btn ghost" onclick="votePoll(${p.id},'a')">${esc(p.option_a)} (${p.votes_a})</button><button class="btn ghost" onclick="votePoll(${p.id},'b')">${esc(p.option_b)} (${p.votes_b})</button></div></div>`).join(""))}
+async function createPoll(){const question=prompt("Question"),option_a=prompt("Option A"),option_b=prompt("Option B");await apiJson("/api/poll",{question,option_a,option_b});openPolls()}
+async function votePoll(id,choice){await apiJson("/api/poll/vote",{poll_id:id,choice});openPolls()}
+function openLive(){generic("Live Zimbabwe",`<form class="form" onsubmit="sendLive(event)"><select id="liveType"><option>zesa</option><option>fuel</option><option>rate</option><option>news</option></select><input id="livePlace" placeholder="Place"><input id="liveMsg" placeholder="Report message"><button class="bigbtn">Send Live Report</button></form><div id="liveEl"></div>`);
+ const es=new EventSource(API_BASE+"/api/live");es.addEventListener("hello",e=>{JSON.parse(e.data).reports.forEach(addLive)});es.addEventListener("report",e=>addLive(JSON.parse(e.data)))}
+function addLive(r){if($("liveEl"))$("liveEl").innerHTML=`<div class="card"><span class="badge">${esc(r.type)}</span><b>${esc(r.place)}</b><p>${esc(r.message)}</p></div>`+$("liveEl").innerHTML}
+async function sendLive(e){e.preventDefault();await apiJson("/api/report",{type:$("liveType").value,place:$("livePlace").value,message:$("liveMsg").value})}
+async function openFeatures(q=""){const d=await api("/api/features?q="+encodeURIComponent(q)+"&limit=30");
+ generic("1 Million Features",`<form class="row" onsubmit="event.preventDefault();openFeatures(document.getElementById('fq').value)"><input id="fq" placeholder="Mbare barber, ZESA, Warren Park" value="${esc(q)}"><button class="btn">Search</button></form>
+ <p class="meta">Total possible: 1,000,000</p>`+d.features.map(f=>`<div class="card"><span class="badge">${esc(f.id)}</span><h3>${esc(f.title)}</h3><p class="meta">${esc(f.job)}</p><button class="btn" onclick="openFeature('${esc(f.route)}','${esc(f.search)}')">Open Feature</button></div>`).join(""))}
+function openFeature(route,search){if(route==="business"||route==="gigs")openBusiness(search);else if(route==="live")openLive();else if(route==="polls")openPolls();else if(route==="upload")openUpload();else if(route==="dashboard")openDashboard();else if(route==="wallet")openWallet();else{showPage("searchPage");$("searchEl").value=search;doSearch()}}
+function openSupport(){generic("Support AI",`<form class="form" onsubmit="askSupport(event)"><input id="supportQEl" placeholder="Ask upload, wallet, ZESA, business"><button class="bigbtn">Ask</button></form><div id="supportEl"></div>`)}
+async function askSupport(e){e.preventDefault();const d=await apiJson("/api/support",{question:$("supportQEl").value});
+ $("supportEl").innerHTML=`<div class="card"><b>Support AI</b><p>${esc(d.answer)}</p><button class="btn" onclick="openFeature('${esc(d.route)}','')">Open</button></div>`+
+ d.features.map(f=>`<div class="card"><b>${esc(f.title)}</b></div>`).join("")}
+async function openDeveloper(){const d=await api("/api/developer");const x=d.developer;
+ generic("Developer",`<div class="card"><div class="avatar">T</div><h2>${esc(x.name)}</h2><p>${esc(x.bio)}</p><p class="meta">${esc(x.location)}<br>${esc(x.email)}</p>
+ <button class="bigbtn" onclick="open('https://wa.me/${x.whatsapp}')">WhatsApp Developer</button>
+ <button class="bigbtn ghost" style="margin-top:8px" onclick="openCreator('${x.username}')">Developer Profile</button></div>`)}
+async function openAlerts(){if(!requireLogin())return;const d=await api("/api/notifications");
+ generic("Alerts",d.notifications.length?d.notifications.map(n=>`<div class="card">${esc(n.text)}<br><small class="meta">${new Date(n.created*1000).toLocaleString()}</small></div>`).join(""):"No alerts yet")}
+async function openCreator(name){const p=await api("/api/profile-full/"+encodeURIComponent(name));const v=await api("/api/creator/"+encodeURIComponent(name));lastResults=v.results;
+ generic("@"+name,`<div class="card"><div class="avatar">${esc(name[0].toUpperCase())}</div><h2>${esc(p.profile.display_name||name)}</h2>
+ <p class="meta">${esc(p.profile.bio||"Zimbabwe creator")}<br>${esc(p.profile.location||"")}</p>
+ <div class="stats"><div><b>${p.followers}</b><br>Followers</div><div><b>${p.following}</b><br>Following</div><div><b>${p.likes}</b><br>Likes</div></div>
+ <button class="bigbtn" style="margin-top:12px" onclick="followUser('${esc(name)}')">Follow</button></div>
+ <div class="grid">${v.results.map((x,i)=>x.media_type==="image"?`<img src="${esc(mediaUrl(x))}" onclick="watchVideo(${i})">`:`<video src="${esc(mediaUrl(x))}" onclick="watchVideo(${i})"></video>`).join("")}</div>`)}
+async function openProfile(){showPage("profilePage");const name=localStorage.getItem("username");
+ if(!name){$("profileEl").innerHTML=`<h2>Login TALENTC Tube</h2><div class="card"><form class="form" onsubmit="auth(event)">
+ <input id="authUser" placeholder="Username" required><input id="authPass" type="password" placeholder="Password 8+ letters and numbers" required>
+ <button class="bigbtn" name="mode" value="login">Login</button><button class="bigbtn ghost" name="mode" value="register">Create Account</button></form></div>
+ <button class="bigbtn" onclick="openDeveloper()">Developer: Tinashe Chabwinja</button>`;return}
+ const p=await api("/api/profile-full/"+encodeURIComponent(name));const v=await api("/api/my-videos");lastResults=v.results||[];
+ $("profileEl").innerHTML=`<div class="card"><div class="avatar">${esc(name[0].toUpperCase())}</div><h2>${esc(p.profile.display_name||name)}</h2>
+ <p class="meta">@${esc(name)}<br>${esc(p.profile.bio||"")}<br>${esc(p.profile.location||"")}</p>
+ <div class="stats"><div><b>${p.followers}</b><br>Followers</div><div><b>${p.following}</b><br>Following</div><div><b>${p.likes}</b><br>Likes</div></div></div>
+ <div class="chips"><div class="chip" onclick="openDashboard()">Dashboard</div><div class="chip" onclick="openWallet()">Wallet</div>
+ <div class="chip" onclick="editProfile()">Edit Profile</div><div class="chip" onclick="openSchool()">Creator School</div>
+ <div class="chip" onclick="privacy()">Privacy</div><div class="chip" onclick="logout()">Logout</div></div>
+ <div class="grid">${lastResults.map((x,i)=>x.media_type==="image"?`<img src="${esc(mediaUrl(x))}" onclick="watchVideo(${i})">`:`<video src="${esc(mediaUrl(x))}" onclick="watchVideo(${i})"></video>`).join("")}</div>`}
+async function auth(e){e.preventDefault();const mode=e.submitter.value;const d=await apiJson("/api/"+mode,{username:$("authUser").value,password:$("authPass").value});
+ if(!d.success)return alert(d.error);localStorage.setItem("token",d.token);localStorage.setItem("username",d.username);alert("Welcome @"+d.username);openProfile()}
+function logout(){localStorage.removeItem("token");localStorage.removeItem("username");openProfile()}
+async function editProfile(){const name=localStorage.getItem("username");const p=await api("/api/profile-full/"+name);const c=await api("/api/contact/me");
+ generic("Edit Profile",`<form class="form" onsubmit="saveProfile(event)">
+ <input id="displayEl" placeholder="Display name" value="${esc(p.profile.display_name||"")}">
+ <textarea id="bioEl" placeholder="Bio">${esc(p.profile.bio||"")}</textarea>
+ <input id="locationEl" placeholder="Location" value="${esc(p.profile.location||"")}">
+ <input id="websiteEl" placeholder="Website" value="${esc(p.profile.website||"")}">
+ <input id="emailEl" placeholder="Email" value="${esc(c.contact?.email||"")}">
+ <input id="phoneEl" placeholder="Phone" value="${esc(c.contact?.phone||"")}">
+ <input id="whatsEl" placeholder="WhatsApp" value="${esc(c.contact?.whatsapp||"")}">
+ <input id="cityEl" placeholder="City" value="${esc(c.contact?.city||"")}">
+ <label>Profile picture<input id="avatarEl" type="file" accept="image/*"></label>
+ <label>Cover picture<input id="coverEl" type="file" accept="image/*"></label>
+ <button class="bigbtn">Save Profile</button></form>`)}
+async function saveProfile(e){e.preventDefault();await apiJson("/api/profile/update",{display_name:$("displayEl").value,bio:$("bioEl").value,location:$("locationEl").value,website:$("websiteEl").value});
+ await apiJson("/api/contact/save",{email:$("emailEl").value,phone:$("phoneEl").value,whatsapp:$("whatsEl").value,city:$("cityEl").value});
+ for(const [id,kind] of [["avatarEl","avatar"],["coverEl","cover"]]){if($(id).files[0]){const fd=new FormData();fd.append("file",$(id).files[0]);fd.append("kind",kind);await api("/api/profile/avatar",{method:"POST",body:fd})}}
+ alert("Profile saved");openProfile()}
+async function openDashboard(){if(!requireLogin())return;const d=await api("/api/dashboard");
+ generic("Dashboard",`<div class="stats">
+ <div><b>${d.videos}</b><br>Posts</div><div><b>${fmt(d.views)}</b><br>Views</div><div><b>${d.likes}</b><br>Likes</div>
+ <div><b>${d.shares}</b><br>Shares</div><div><b>${d.comments}</b><br>Comments</div><div><b>${d.followers}</b><br>Followers</div></div>
+ <div class="card"><h3>Wallet</h3><p>Balance $${Number(d.wallet_balance||0).toFixed(2)} • Gift points ${d.gift_points}</p>
+ <button class="btn" onclick="openWallet()">Open Wallet</button> <button class="btn ghost" onclick="checkDatabase()">Database Health</button></div>
+ <div class="card"><h3>Top posts</h3>${d.top.map(t=>`<p>${esc(t.title)} • ${t.views} views</p>`).join("")||"No posts yet"}</div>`)}
+async function checkDatabase(){const d=await api("/api/database-health");alert("Database "+d.database+"\n"+d.mode+"\nUsers "+d.counts.users+"\nPosts "+d.counts.media_posts+"\nComments "+d.counts.comments)}
+async function openWallet(){const d=await api("/api/wallet");generic("Wallet",`<div class="card"><h2>$${Number(d.balance||0).toFixed(2)}</h2><p>Gift points: ${d.gift_points}</p><p class="meta">${esc(d.note)}</p>
+ <button class="bigbtn" onclick="open('https://wa.me/263777647498?text=${encodeURIComponent("Hi Tinashe, I request EcoCash payout from TALENTC Tube")}')">Request EcoCash Payout</button></div>
+ ${d.transactions.map(t=>`<div class="card">$${Number(t.amount).toFixed(2)} • ${esc(t.note)}</div>`).join("")}`)}
+async function openSchool(){const d=await api("/api/school");generic("Creator School",d.lessons.map(l=>`<div class="card"><b>${esc(l.title)}</b><p>${esc(l.text)}</p><button class="btn" onclick="doneLesson('${l.id}')">${d.done.includes(l.id)?"Done ✓":"Mark Done"}</button></div>`).join(""))}
+async function doneLesson(id){const d=await apiJson("/api/school/done",{lesson:id});alert(d.badge);openSchool()}
+function privacy(){generic("Privacy",`<div class="card"><p>Strong password, login lock, logout all devices.</p>
+ <form class="form" onsubmit="changePassword(event)"><input id="oldPass" type="password" placeholder="Old password"><input id="newPass" type="password" placeholder="New password"><button class="bigbtn">Change Password</button></form>
+ <button class="bigbtn ghost" style="margin-top:10px" onclick="logoutAll()">Logout All Devices</button></div>`)}
+async function changePassword(e){e.preventDefault();const d=await apiJson("/api/change-password",{old:$("oldPass").value,new:$("newPass").value});alert(d.success?"Password changed":d.error)}
+async function logoutAll(){await api("/api/logout-all",{method:"POST"});logout()}
+let saveTimer=null;
+function autoSave(key,value){localStorage.setItem("autosave_"+key,value);clearTimeout(saveTimer);
+ saveTimer=setTimeout(()=>{if(localStorage.getItem("token"))apiJson("/api/autosave",{key,value})},800)}
+async function loadAutoSave(key,id){const local=localStorage.getItem("autosave_"+key);if(local&&$(id))$(id).value=local;
+ if(localStorage.getItem("token")){const d=await api("/api/autosave/"+key);if(d.value&&$(id))$(id).value=d.value}}
+document.addEventListener("input",e=>{if(e.target.id==="upTitleEl")autoSave("upload_caption",e.target.value);
+ if(e.target.id==="commentEl")autoSave("comment_draft",e.target.value);if(e.target.id==="storyEl")autoSave("story_draft",e.target.value)});
+setInterval(()=>{if(document.hidden)return;if($("genericTitle").textContent==="Dashboard")openDashboard();
+ if($("genericTitle").textContent==="Alerts")openAlerts()},10000);
+(async()=>{await loadHome();
+ const vm=location.pathname.match(/^\/v\/(\d+)/),um=location.pathname.match(/^\/u\/([^/]+)/);
+ if(vm){const d=await api("/api/media-feed");const found=d.results.find(v=>String(v.id)===vm[1]);if(found){lastResults=[found,...lastResults];watchVideo(0)}}
+ if(um)openCreator(decodeURIComponent(um[1]))})();
+</script></body></html>
